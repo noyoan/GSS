@@ -28,8 +28,9 @@ public static class ServiceCollectionExtensions
             options.ReportApiVersions = true;
         });
 
-        var conn = builder.Configuration.GetConnectionString("DefaultConnection")
-            ?? "Host=localhost;Port=5432;Database=gss;Username=postgres;Password=postgres";
+        var conn = builder.Configuration.GetConnectionString("DefaultConnectionDev")
+            ?? throw new InvalidOperationException("Connection string 'DefaultConnection' is not configured.");
+
         builder.Services.AddDbContext<AppDbContext>(options =>
         {
             options.UseNpgsql(conn);
