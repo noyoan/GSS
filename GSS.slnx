@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GSS.Api/GSS.Api.csproj" />
+    <Project Path="src/GSS.Application/GSS.Application.csproj" />
+    <Project Path="src/GSS.Domain/GSS.Domain.csproj" />
+    <Project Path="src/GSS.Infrastructure/GSS.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="test/GSS.Application.Tests/GSS.Application.Tests.csproj" />
+  </Folder>
+</Solution>
