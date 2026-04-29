@@ -1,11 +1,13 @@
 using Asp.Versioning;
 using FluentValidation;
+using GSS.Api.BackgroundServices;
 using GSS.Application.Interfaces;
+using GSS.Application.Options;
+using GSS.Application.Services;
 using GSS.Application.Validators;
 using GSS.Infrastructure;
 using GSS.Infrastructure.Logging;
 using GSS.Infrastructure.Persistence;
-using GSS.Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
 
 namespace GSS.Api.Extensions;
@@ -18,6 +20,12 @@ public static class ServiceCollectionExtensions
         builder.Services.AddMemoryCache();
         builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
         builder.Services.AddScoped<ISessionService, SessionService>();
+        builder.Services.AddScoped<IPerformanceService, PerformanceService>();
+        builder.Services.AddScoped<IIdempotencyService, IdempotencyService>();
+
+        builder.Services.AddHostedService<IdempotencyPruningService>();
+
+        builder.Services.Configure<SessionCacheOptions>(builder.Configuration.GetSection("SessionCache"));
 
         builder.Services.AddValidatorsFromAssemblyContaining<StartSessionRequestValidator>();
 

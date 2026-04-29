@@ -14,6 +14,7 @@ app.UseSwaggerUI();
 app.UseGlobalExceptionHandler();
 
 app.UseMiddleware<CorrelationMiddleware>();
+app.UseMiddleware<IdempotencyMiddleware>();
 
 app.MapSessionEndpoints();
 app.MapDiagnosticsEndpoints();

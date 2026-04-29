@@ -8,7 +8,13 @@ public static class SessionEndpoints
 {
     public static void MapSessionEndpoints(this IEndpointRouteBuilder routes)
     {
-        var group = routes.MapGroup("/sessions");
+        var versionSet = routes.NewApiVersionSet()
+            .HasApiVersion(new ApiVersion(1, 0))
+            .Build();
+
+        var group = routes.MapGroup("/sessions")
+            .WithApiVersionSet(versionSet)
+            .HasApiVersion(new ApiVersion(1, 0));
 
         group.MapPost("/start", HandleStartSession)
             .WithName("StartSession")

@@ -20,13 +20,19 @@ public sealed class SessionRepository : ISessionRepository
         .AsNoTracking()
         .FirstOrDefaultAsync(s => s.PlayerId == playerId && s.GameId == gameId && s.Status == SessionStatus.Active, cancellationToken);
 
-    public void Add(Session session)
+    public async Task<Session?> GetFirstOrDefaultAsync(CancellationToken cancellationToken = default) =>
+        await _db.Sessions
+        .AsNoTracking()
+        .FirstOrDefaultAsync(cancellationToken);
+
+    public async Task AddAsync(Session session, CancellationToken cancellationToken = default)
     {
-        _db.Sessions.Add(session);
+        await _db.Sessions.AddAsync(session, cancellationToken);
     }
 
-    public void Remove(Session session)
+    public async Task RemoveAsync(Session session, CancellationToken cancellationToken = default)
     {
         _db.Sessions.Remove(session);
+        await Task.CompletedTask;
     }
 }
